@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>iphone-13-puzzle-mobile-ready</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#071125">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{--bg:#071125;--panel:#101b3a;--panel2:#16244a;--line:rgba(255,255,255,.10);--text:#f4f7ff;--muted:#a9b6dd;--accent:#7ed8ff;--good:#8ef0aa;--warn:#ffd57a;--radius:18px;--shadow:0 16px 40px rgba(0,0,0,.30);--safe-top:max(14px,env(safe-area-inset-top));--safe-bottom:max(14px,env(safe-area-inset-bottom));font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:radial-gradient(circle at top,#12244b 0,#071125 45%,#050a16 100%);color:var(--text)}body{display:flex;justify-content:center;align-items:flex-start;padding:12px;overflow-x:hidden}
+.app{width:min(100%,420px);min-height:calc(100dvh - 24px);padding:var(--safe-top) 12px var(--safe-bottom);display:grid;gap:12px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+.header,.controls,.reference,.board-wrap,.footer{padding:14px}
+h1{margin:0;font-size:clamp(1.4rem,4vw,1.9rem);line-height:1.05}p{margin:0;color:var(--muted);line-height:1.45}.eyebrow{color:var(--accent);font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid1{display:grid;grid-template-columns:1fr;gap:10px}
+label{display:block;margin:0 0 6px;color:var(--muted);font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+select,button,input{font:inherit}select,button{min-height:44px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:var(--text)}select{width:100%;padding:0 12px}button{padding:0 14px;font-weight:800;cursor:pointer}button:active{transform:scale(.99)}.primary{background:linear-gradient(180deg,#a8eaff,#7ed8ff);color:#03101c;border:0}.secondary{background:var(--panel2)}.full{width:100%}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{font-size:.82rem}
+.reference{display:grid;gap:10px}.refbox{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center}.refimg{width:92px;aspect-ratio:1;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#091021}.refimg img{width:100%;height:100%;object-fit:cover;display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.stat .k{color:var(--muted);font-size:.70rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.stat .v{font-size:1.08rem;font-weight:900;margin-top:4px}
+.board-shell{display:grid;gap:12px}.board{position:relative;width:100%;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#081023;border:1px solid rgba(255,255,255,.08);touch-action:none}.tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:0;background:transparent}
+.tile{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.10);background:#07101f;padding:0;user-select:none;-webkit-user-select:none}.tile.selected{outline:3px solid var(--accent);outline-offset:-3px}.tile.correct{box-shadow:inset 0 0 0 1px rgba(142,240,170,.38)}.tile.dragging{opacity:.92;box-shadow:0 10px 24px rgba(0,0,0,.35), inset 0 0 0 2px var(--accent)}
+.tile img{position:absolute;top:0;left:0;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}.footer{min-height:56px;display:flex;align-items:center}.msg{color:var(--muted)}.msg.good{color:var(--good)}.msg.warn{color:var(--warn)}
+.win{position:absolute;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.win.show{display:flex}.winbox{width:100%;max-width:290px;padding:18px;text-align:center;background:linear-gradient(180deg,#182854,#0f1831);border:1px solid var(--line);border-radius:22px}.winbox h2{margin:6px 0 8px;font-size:2rem;line-height:1}.badge{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,213,122,.12);color:var(--warn);font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:18}.c{position:absolute;top:-10%;width:8px;height:16px;border-radius:999px;animation:fall linear forwards}@keyframes fall{to{transform:translate3d(var(--tx),120vh,0) rotate(720deg)}}
+input[type=file]{display:none}
+@media (max-width:360px){.stats{grid-template-columns:1fr}.refbox{grid-template-columns:76px 1fr}.refimg{width:76px}}
+</style>
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+</script>
+</head>
+<body>
+<main class="app" aria-label="Rompecabezas móvil iPhone 13">
+  <section class="card header">
+    <div class="eyebrow">Puzzle móvil</div>
+    <h1>iPhone 13 Puzzle</h1>
+    <p>Elige una foto, mezcla 12 piezas y resuelve con toque o arrastre. La referencia queda separada del tablero para evitar superposición.</p>
+  </section>
+
+  <section class="card controls">
+    <div class="grid2">
+      <div>
+        <label for="difficulty">Dificultad</label>
+        <select id="difficulty">
+          <option value="12" selected>Fácil · 4×3</option>
+          <option value="20">Media · 5×4</option>
+          <option value="30">Difícil · 6×5</option>
+        </select>
+      </div>
+      <div>
+        <label for="assist">Ayuda visual</label>
+        <select id="assist">
+          <option value="on" selected>Mostrar correctas</option>
+          <option value="off">Ocultar correctas</option>
+        </select>
+      </div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="primary" id="pickBtn" type="button">📷 Elegir foto</button>
+      <button class="secondary" id="shuffleBtn" type="button">🔀 Mezclar</button>
+    </div>
+    <div style="margin-top:10px"><button class="secondary full" id="resetBtn" type="button">↺ Restaurar imagen actual</button></div>
+    <input id="file" type="file" accept="image/*" />
+    <p class="hint" style="margin-top:10px">Toca una pieza y luego otra para intercambiarlas, o arrastra una sobre otra.</p>
+  </section>
+
+  <section class="card reference">
+    <h3 style="margin:0">Referencia</h3>
+    <div class="refbox">
+      <div class="refimg"><img id="refImg" alt="Referencia"></div>
+      <p>Úsala como guía lateral mientras ordenas las piezas.</p>
+    </div>
+  </section>
+
+  <section class="board-shell">
+    <section class="card board-wrap">
+      <div class="stats">
+        <div class="stat"><div class="k">Piezas</div><div class="v" id="piecesTxt">12 · 4×3</div></div>
+        <div class="stat"><div class="k">Movimientos</div><div class="v" id="movesTxt">0</div></div>
+        <div class="stat"><div class="k">Precisión</div><div class="v" id="accTxt">0%</div></div>
+      </div>
+      <div style="height:10px"></div>
+      <div class="board" id="board">
+        <div class="tiles" id="tiles"></div>
+        <div class="confetti" id="confetti"></div>
+        <div class="win" id="win">
+          <div class="winbox">
+            <div class="badge" id="badge">Victory</div>
+            <h2 id="title">YOU WIN</h2>
+            <p id="winText">Puzzle completado.</p>
+            <button class="primary" id="playAgain" type="button">Jugar de nuevo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="card footer"><div class="msg" id="msg">Carga una imagen o usa la predeterminada.</div></section>
+</main>
+<script>
+const preset = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#7ed8ff"/><stop offset="100%" stop-color="#9b7cff"/></linearGradient></defs><rect width="1200" height="900" fill="url(#g)"/><circle cx="930" cy="150" r="90" fill="#fff0a8"/><rect x="170" y="280" width="860" height="420" rx="40" fill="#ffffff" opacity=".92"/><path d="M210 680 L450 470 L620 590 L810 410 L990 680 Z" fill="#78d39b"/><path d="M210 680 L430 540 L600 620 L770 500 L920 650 L990 680 Z" fill="#3c8bcc" opacity=".88"/><text x="600" y="210" text-anchor="middle" font-family="Arial" font-size="54" font-weight="700" fill="#fff">Puzzle Time</text></svg>` )}`;
+let cols=4, rows=3, total=12, imgSrc=preset, moves=0, won=false, selected=null, dragFrom=null;
+let pieces=[];
+const board=document.getElementById('board'), tiles=document.getElementById('tiles'), refImg=document.getElementById('refImg');
+const msg=document.getElementById('msg'), movesTxt=document.getElementById('movesTxt'), accTxt=document.getElementById('accTxt'), piecesTxt=document.getElementById('piecesTxt');
+const difficulty=document.getElementById('difficulty'), assist=document.getElementById('assist');
+const file=document.getElementById('file'), pickBtn=document.getElementById('pickBtn'), shuffleBtn=document.getElementById('shuffleBtn'), resetBtn=document.getElementById('resetBtn');
+const win=document.getElementById('win'), title=document.getElementById('title'), badge=document.getElementById('badge'), winText=document.getElementById('winText'), playAgain=document.getElementById('playAgain');
+const confetti=document.getElementById('confetti');
+function gridFor(n){ if(n==12) return [4,3,12]; if(n==20) return [5,4,20]; return [6,5,30]; }
+function setMsg(t, c=''){ msg.textContent=t; msg.className='msg'+(c?' '+c:''); }
+function stats(){ movesTxt.textContent=moves; const ok=pieces.reduce((a,p,i)=>a+(p===i?1:0),0); accTxt.textContent=Math.round(ok/total*100)+'%'; piecesTxt.textContent=`${total} · ${cols}×${rows}`; }
+function resetSolved(){ pieces=Array.from({length:total},(_,i)=>i); selected=null; dragFrom=null; won=false; moves=0; render(); updateWin(false); stats(); }
+function shuffle(){ do{ for(let i=pieces.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pieces[i],pieces[j]]=[pieces[j],pieces[i]]; } }while(pieces.every((v,i)=>v===i)&&pieces.length>1); selected=null; dragFrom=null; won=false; moves=0; render(); updateWin(false); setMsg('Piezas mezcladas.'); stats(); }
+function render(){ tiles.innerHTML=''; const frag=document.createDocumentFragment(); pieces.forEach((piece, idx)=>{ const r=Math.floor(piece/cols), c=piece%cols; const b=document.createElement('button'); b.className='tile'; b.type='button'; b.dataset.idx=idx; if(piece===idx && assist.value==='on') b.classList.add('correct'); const im=document.createElement('img'); im.src=imgSrc; im.alt=''; im.style.width = `${cols * 100}%`; im.style.height = `${rows * 100}%`; im.style.left = `${-c * 100}%`; im.style.top = `${-r * 100}%`; b.appendChild(im); b.addEventListener('click',()=>tap(idx)); b.addEventListener('pointerdown',e=>startDrag(e,idx,b)); frag.appendChild(b); }); tiles.appendChild(frag); }
+function swap(a,b){ if(a===b||won) return; [pieces[a],pieces[b]]=[pieces[b],pieces[a]]; moves++; selected=null; render(); stats(); checkWin(); }
+function tap(i){ if(won) return; if(selected===null){ selected=i; [...tiles.children][i].classList.add('selected'); setMsg(`Pieza ${i+1} seleccionada.`); return; } const prev=selected; if(prev===i){ selected=null; render(); setMsg('Selección cancelada.'); return; } swap(prev,i); setMsg('Intercambio realizado.'); }
+function startDrag(e,i,el){ if(won) return; dragFrom=i; el.classList.add('dragging'); }
+board.addEventListener('pointerup',e=>{ if(dragFrom===null) return; const t=document.elementFromPoint(e.clientX,e.clientY)?.closest('.tile'); const from=dragFrom; dragFrom=null; tiles.querySelectorAll('.tile').forEach(x=>x.classList.remove('dragging')); if(t){ const to=Number(t.dataset.idx); if(Number.isFinite(to)) { swap(from,to); setMsg('Piezas intercambiadas por arrastre.'); } } });
+function checkWin(){ if(pieces.every((v,i)=>v===i)){ won=true; updateWin(true); launchConfetti(); setMsg('YOU WIN', 'good'); } }
+function updateWin(show){ win.classList.toggle('show',show); }
+function launchConfetti(){ confetti.innerHTML=''; const colors=['#7ed8ff','#ffd57a','#8ef0aa','#ff7aa5','#b38cff']; for(let i=0;i<90;i++){ const s=document.createElement('span'); s.className='c'; s.style.left=Math.random()*100+'%'; s.style.background=colors[i%colors.length]; s.style.setProperty('--tx',((Math.random()-.5)*240)+'px'); s.style.animationDuration=(2.8+Math.random()*2.2)+'s'; s.style.animationDelay=(Math.random()*0.3)+'s'; confetti.appendChild(s); } setTimeout(()=>confetti.innerHTML='',5600); }
+function loadImage(src){ imgSrc=src; refImg.src=src; resetSolved(); setMsg('Nueva imagen cargada.'); }
+pickBtn.onclick=()=>file.click(); file.onchange=e=>{ const f=e.target.files&&e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=x=>loadImage(x.target.result); r.readAsDataURL(f); };
+difficulty.onchange=()=>{ [cols,rows,total]=gridFor(Number(difficulty.value)); board.style.aspectRatio = `${cols} / ${rows}`; resetSolved(); shuffle(); };
+assist.onchange=()=>render(); shuffleBtn.onclick=shuffle; resetBtn.onclick=()=>resetSolved(); playAgain.onclick=()=>shuffle();
+function init(){ [cols,rows,total]=gridFor(Number(difficulty.value)); refImg.src=imgSrc; board.style.aspectRatio=`${cols} / ${rows}`; resetSolved(); shuffle(); }
+init();
+</script>
+</body>
+</html>
